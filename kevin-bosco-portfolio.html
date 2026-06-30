@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin John Bosco — Product Manager</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg: #F7F8FB;
+    --panel: #FFFFFF;
+    --ink: #15171F;
+    --ink-soft: #5B6270;
+    --line: #E7E9F0;
+    --accent: #4F46E5;
+    --accent2: #06B6D4;
+    --accent-soft: #EEF0FF;
+    --data: #E8590C;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --display: 'Space Grotesk', sans-serif;
+    --r-lg: 20px;
+    --r-md: 14px;
+    --r-sm: 9px;
+    --shadow-sm: 0 1px 2px rgba(21,23,31,0.05);
+    --shadow-md: 0 10px 30px rgba(21,23,31,0.07);
+    --shadow-lg: 0 24px 60px rgba(21,23,31,0.12);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(79,70,229,0.07), transparent 60%),
+      radial-gradient(700px 460px at -5% 15%, rgba(6,182,212,0.06), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; }
+
+  ::selection{ background:var(--accent); color:#fff; }
+
+  /* ---------- SCROLL REVEAL SYSTEM ---------- */
+  .reveal{
+    opacity:0;
+    transform: translateY(22px);
+    transition: opacity .7s cubic-bezier(.16,.8,.3,1), transform .7s cubic-bezier(.16,.8,.3,1);
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+  .stagger > *{ opacity:0; transform:translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+  .stagger.in-view > *{ opacity:1; transform:translateY(0); }
+  .stagger.in-view > *:nth-child(1){ transition-delay:.02s; }
+  .stagger.in-view > *:nth-child(2){ transition-delay:.08s; }
+  .stagger.in-view > *:nth-child(3){ transition-delay:.14s; }
+  .stagger.in-view > *:nth-child(4){ transition-delay:.20s; }
+  .stagger.in-view > *:nth-child(5){ transition-delay:.26s; }
+  .stagger.in-view > *:nth-child(6){ transition-delay:.32s; }
+  .stagger.in-view > *:nth-child(7){ transition-delay:.38s; }
+  .stagger.in-view > *:nth-child(8){ transition-delay:.44s; }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .stagger > *{ opacity:1 !important; transform:none !important; transition:none !important; }
+  }
+
+  .wrap{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position: sticky; top:14px; z-index:50;
+    display:flex; justify-content:center;
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:54px; max-width:760px; width:100%;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius: 999px;
+    padding: 0 8px 0 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .nav-mark{
+    font-family:var(--mono); font-size:13px; font-weight:500;
+    letter-spacing:0.02em;
+  }
+  .nav-mark span{ color:var(--accent); }
+  .nav-links{ display:flex; gap:4px; font-family:var(--mono); font-size:12px; }
+  .nav-links a{
+    text-decoration:none; color:var(--ink-soft);
+    padding:8px 14px; border-radius:999px;
+    transition: color .15s ease, background .2s ease;
+  }
+  .nav-links a:hover{ color:var(--ink); background:rgba(21,23,31,0.05); }
+  .nav-links a.active{ color:var(--accent); background:var(--accent-soft); }
+  @media (max-width:640px){ .nav-links{ display:none; } nav .wrap{ max-width:90%; } }
+
+  /* ---------- HERO / API CARD ---------- */
+  header.hero{ padding: 84px 0 48px; position:relative; }
+  .mesh{
+    position:absolute; top:-160px; right:-200px; width:640px; height:640px;
+    background: radial-gradient(circle at 30% 30%, rgba(79,70,229,0.18), transparent 60%),
+                radial-gradient(circle at 70% 70%, rgba(6,182,212,0.14), transparent 55%);
+    filter: blur(20px);
+    z-index:-1;
+    animation: drift 16s ease-in-out infinite alternate;
+    pointer-events:none;
+  }
+  @keyframes drift{
+    0%{ transform: translate(0,0) scale(1); }
+    100%{ transform: translate(-36px, 30px) scale(1.1); }
+  }
+  @media (prefers-reduced-motion: reduce){ .mesh{ animation:none; } }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--accent);
+    text-transform:uppercase; letter-spacing:0.07em;
+    display:inline-flex; align-items:center; gap:8px; margin-bottom:22px;
+    background: var(--accent-soft); padding:7px 14px 7px 11px; border-radius:999px;
+  }
+  .eyebrow::before{
+    content:""; width:7px; height:7px; border-radius:50%;
+    background:var(--accent); display:inline-block;
+    box-shadow: 0 0 0 4px rgba(79,70,229,0.15);
+  }
+  h1{
+    font-family:var(--display); font-weight:700;
+    font-size: clamp(36px, 6vw, 58px);
+    line-height:1.04; margin:0 0 16px; letter-spacing:-0.02em;
+  }
+  h1 .grad{
+    background: linear-gradient(100deg, var(--accent), var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .role-line{
+    font-family:var(--sans); font-size:18.5px; color:var(--ink-soft);
+    margin:0 0 32px; max-width:580px;
+  }
+  .role-line strong{ color:var(--ink); font-weight:600; }
+
+  .api-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--r-lg);
+    overflow:hidden;
+    box-shadow: var(--shadow-md);
+    transition: box-shadow .35s ease, transform .35s ease;
+  }
+  .api-card:hover{ box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+  .api-card .req{
+    font-family:var(--mono); font-size:13px;
+    padding:14px 20px;
+    background: linear-gradient(90deg, var(--accent-soft), #ECFEFF);
+    border-bottom:1px solid var(--line);
+    color:var(--ink-soft);
+    display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+  }
+  .api-card .req .verb{
+    color:#0E8A4D; font-weight:600; background:#E7F7EF;
+    padding:3px 9px; border-radius:6px; font-size:11.5px;
+  }
+  .api-card .body{ padding:22px 20px; font-family:var(--mono); font-size:13px; }
+  .json-line{ white-space:pre; }
+  .jk{ color:#8A4FFF; }
+  .jv{ color:var(--data); }
+  .js{ color:#0E8A4D; }
+  .jc{ color:#9AA1A6; }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{ padding: 64px 0; border-top:1px solid var(--line); }
+  .sec-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:34px;
+  }
+  .sec-tag{
+    font-family:var(--mono); font-size:11.5px; color:var(--accent); white-space:nowrap;
+    background:var(--accent-soft); padding:4px 10px; border-radius:999px;
+  }
+  h2{
+    font-family:var(--display); font-size:26px; font-weight:600; margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- IMPACT GRID ---------- */
+  .metrics{
+    display:grid; grid-template-columns: repeat(4, 1fr); gap:14px;
+  }
+  @media (max-width:680px){ .metrics{ grid-template-columns: repeat(2,1fr); } }
+  .metric{
+    background:var(--panel); padding:24px 20px; border:1px solid var(--line);
+    border-radius:var(--r-md);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .metric:hover{ transform: translateY(-4px); box-shadow: var(--shadow-md); border-color:transparent; }
+  .metric .num{
+    font-family:var(--display); font-size:32px; font-weight:700;
+    background: linear-gradient(100deg, var(--accent), var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .metric .lbl{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); margin-top:8px; line-height:1.4; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .job{
+    padding:26px 26px; border:1px solid var(--line); border-radius:var(--r-md);
+    margin-bottom:16px; background:var(--panel);
+    transition: box-shadow .3s ease, border-color .3s ease, transform .3s ease;
+  }
+  .job:hover{ box-shadow: var(--shadow-md); border-color:transparent; transform: translateY(-3px); }
+  .job-top{
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .job-title{ font-family:var(--display); font-size:18px; font-weight:600; }
+  .job-co{ color:var(--accent); font-weight:600; }
+  .job-time{
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); white-space:nowrap;
+    background:#F3F4F8; padding:4px 10px; border-radius:999px; height:fit-content;
+  }
+  .job ul{ margin:8px 0 0; padding-left:20px; color:var(--ink-soft); font-size:14.5px; }
+  .job li{ margin:7px 0; }
+  .job li b{ color:var(--ink); font-weight:600; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+  .tag{
+    font-family:var(--mono); font-size:11px; color:var(--accent);
+    background:var(--accent-soft); padding:4px 11px; border-radius:999px;
+    transition: transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .tag:hover{ transform: translateY(-2px); background:var(--accent); color:#fff; }
+
+  /* ---------- CASE STUDIES ---------- */
+  .case{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r-lg);
+    margin-bottom:18px; overflow:hidden;
+    transition: box-shadow .3s ease, border-color .3s ease, transform .3s ease;
+  }
+  .case:hover{ box-shadow: var(--shadow-md); border-color:transparent; }
+  .case-body{ animation: expand .35s ease; }
+  @keyframes expand{ from{ opacity:0; transform: translateY(-6px); } to{ opacity:1; transform:translateY(0); } }
+  .case-head{
+    padding:24px 26px; cursor:pointer; display:flex; justify-content:space-between;
+    align-items:center; gap:16px; list-style:none;
+  }
+  .case-head::-webkit-details-marker{ display:none; }
+  .case-head-left{ display:flex; flex-direction:column; gap:6px; }
+  .case-tag{
+    font-family:var(--mono); font-size:11px; color:var(--accent);
+    text-transform:uppercase; letter-spacing:0.06em;
+  }
+  .case-title{ font-family:var(--display); font-size:19px; font-weight:600; }
+  .case-sub{ font-size:13.5px; color:var(--ink-soft); }
+  .case-toggle{
+    font-family:var(--mono); font-size:11.5px; color:var(--ink-soft);
+    border:1px solid var(--line); border-radius:999px; padding:6px 13px;
+    white-space:nowrap; transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  details[open] .case-toggle{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .case-toggle .open-txt{ display:none; }
+  details[open] .case-toggle .closed-txt{ display:none; }
+  details[open] .case-toggle .open-txt{ display:inline; }
+
+  .case-body{ padding:0 26px 28px; border-top:1px solid var(--line); }
+  .case-grid{
+    display:grid; grid-template-columns: 1fr 1fr 1fr; gap:22px; margin:24px 0;
+  }
+  @media (max-width:680px){ .case-grid{ grid-template-columns:1fr; } }
+  .case-block .ck-label{
+    font-family:var(--mono); font-size:11px; color:var(--data);
+    text-transform:uppercase; letter-spacing:0.05em; margin-bottom:9px;
+  }
+  .case-block p{ font-size:14px; color:var(--ink-soft); margin:0; }
+  .case-results{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .case-result{
+    background:var(--accent-soft); border-radius:var(--r-sm); padding:11px 16px; min-width:120px;
+    transition: transform .2s ease;
+  }
+  .case-result:hover{ transform: translateY(-3px); }
+  .case-result .rnum{ font-family:var(--display); font-weight:700; font-size:19px; color:var(--accent); }
+  .case-result .rlbl{ font-family:var(--mono); font-size:10.5px; color:var(--ink-soft); margin-top:2px; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap:28px 40px; }
+  @media (max-width:680px){ .skill-grid{ grid-template-columns: 1fr; } }
+  .skill-cat{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r-md);
+    padding:20px 22px;
+  }
+  .skill-cat .cat-name{
+    font-family:var(--mono); font-size:11.5px; color:var(--data);
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .skill-cat .cat-name::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:9px; }
+  .chip{
+    font-size:13.5px; padding:7px 14px; border:1px solid var(--line);
+    border-radius:999px; background:#FAFAFC; color:var(--ink);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .chip:hover{
+    transform: translateY(-3px);
+    border-color:transparent;
+    background: linear-gradient(100deg, var(--accent), var(--accent2));
+    color:#fff;
+    box-shadow: 0 8px 18px rgba(79,70,229,0.22);
+  }
+
+  /* ---------- EDU / CERT ---------- */
+  .edu-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:28px; }
+  @media (max-width:680px){ .edu-grid{ grid-template-columns: 1fr; } }
+  .edu-item{ margin-bottom:16px; }
+  .edu-item .deg{ font-weight:600; font-family:var(--display); font-size:15.5px; }
+  .edu-item .sch{ color:var(--ink-soft); font-size:13.5px; }
+  .edu-item .yr{ font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); }
+  .cert-list{ list-style:none; margin:0; padding:0; }
+  .cert-list li{
+    font-family:var(--mono); font-size:13px; padding:8px 0; border-top:1px dashed var(--line);
+    display:flex; gap:10px; align-items:center;
+  }
+  .cert-list li:first-child{ border-top:none; }
+  .cert-list li::before{ content:"›"; color:var(--accent); font-weight:700; }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{ padding:64px 0 80px; border-top:1px solid var(--line); }
+  .contact-card{
+    background: linear-gradient(120deg, #15171F, #1F2236 60%, #232040);
+    color:#F5F6F4; border-radius:24px;
+    padding:44px 38px; display:flex; justify-content:space-between;
+    align-items:flex-end; flex-wrap:wrap; gap:24px;
+    position:relative; overflow:hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .contact-card::before{
+    content:""; position:absolute; top:-80px; right:-80px; width:280px; height:280px;
+    background: radial-gradient(circle, rgba(79,70,229,0.5), transparent 65%);
+    filter: blur(10px);
+  }
+  .contact-card > *{ position:relative; z-index:1; }
+  .contact-card h3{
+    font-family:var(--display); font-size:28px; margin:0 0 8px; font-weight:600;
+  }
+  .contact-card p{ margin:0; color:#A9B0C0; font-size:14px; max-width:380px; }
+  .contact-links{ display:flex; flex-direction:column; gap:10px; align-items:flex-end; }
+  .contact-links a{
+    font-family:var(--mono); font-size:13.5px; text-decoration:none;
+    color:#F5F6F4; border-bottom:1px solid rgba(255,255,255,0.22);
+    padding-bottom:2px; transition: border-color .2s ease, color .2s ease;
+  }
+  .contact-links a:hover{ border-color:var(--accent2); color:var(--accent2); }
+  @media (max-width:560px){ .contact-card{ flex-direction:column; align-items:flex-start; } .contact-links{ align-items:flex-start; } }
+
+  .foot-note{
+    text-align:center; font-family:var(--mono); font-size:11.5px;
+    color:var(--ink-soft); margin-top:28px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">kevin<span>.</span>bosco</div>
+    <div class="nav-links">
+      <a href="#impact">Impact</a>
+      <a href="#experience">Experience</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#skills">Skills</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="mesh"></div>
+  <div class="wrap">
+    <div class="eyebrow reveal in-view">Available for Senior PM / Product Owner roles · Bengaluru</div>
+    <h1 class="reveal in-view" style="transition-delay:.05s">Kevin John <span class="grad">Bosco</span></h1>
+    <p class="role-line reveal in-view" style="transition-delay:.1s">
+      Product manager with <strong>7+ years</strong> building API-driven, AI-powered SaaS products
+      across FinTech, InsurTech, and Healthcare — from 0→1 launches to multi-region scale.
+    </p>
+
+    <div class="api-card reveal in-view" style="transition-delay:.18s">
+      <div class="req"><span class="verb">GET</span> /kevin-bosco/profile</div>
+      <div class="body">
+<div class="json-line"><span class="jc">{</span></div>
+<div class="json-line">  <span class="jk">"role"</span><span class="jc">:</span> <span class="js">"Product Manager"</span><span class="jc">,</span></div>
+<div class="json-line">  <span class="jk">"experience_years"</span><span class="jc">:</span> <span class="jv">7</span><span class="jc">,</span></div>
+<div class="json-line">  <span class="jk">"domains"</span><span class="jc">:</span> <span class="jc">[</span><span class="js">"FinTech"</span><span class="jc">,</span> <span class="js">"InsurTech"</span><span class="jc">,</span> <span class="js">"Healthcare"</span><span class="jc">,</span> <span class="js">"Analytics"</span><span class="jc">],</span></div>
+<div class="json-line">  <span class="jk">"core_skills"</span><span class="jc">:</span> <span class="jc">[</span><span class="js">"API & Integrations"</span><span class="jc">,</span> <span class="js">"0→1 Launch"</span><span class="jc">,</span> <span class="js">"AI Use-Case Discovery"</span><span class="jc">,</span> <span class="js">"GTM Strategy"</span><span class="jc">],</span></div>
+<div class="json-line">  <span class="jk">"based_in"</span><span class="jc">:</span> <span class="js">"Bengaluru, IN"</span><span class="jc">,</span></div>
+<div class="json-line">  <span class="jk">"status"</span><span class="jc">:</span> <span class="js">"open_to_work"</span></div>
+<div class="json-line"><span class="jc">}</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="impact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">01 / metrics</span>
+      <h2>Impact at a glance</h2>
+    </div>
+    <div class="metrics reveal stagger">
+      <div class="metric"><div class="num">~$1M</div><div class="lbl">Business impact from 2-yr roadmap, Medinous HMS</div></div>
+      <div class="metric"><div class="num">2.5×</div><div class="lbl">Adoption growth driving $2M revenue in 6 months</div></div>
+      <div class="metric"><div class="num">25–30%</div><div class="lbl">Improvement in prioritization efficiency</div></div>
+      <div class="metric"><div class="num">8</div><div class="lbl">Team led to MVP delivery in 6 months</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">02 / timeline</span>
+      <h2>Experience</h2>
+    </div>
+
+    <div class="job reveal">
+      <div class="job-top">
+        <div><span class="job-title">Product Manager</span> · <span class="job-co">MentisSoft Solutions</span></div>
+        <div class="job-time">Oct 2022 — Present</div>
+      </div>
+      <ul>
+        <li>Led <b>0→1 launch</b> of FundThrive, an AI-powered fundraising platform, taking an 8-person team from concept to MVP in 6 months.</li>
+        <li>Owned the quarterly roadmap and sprint execution across 3–5 initiatives per cycle, lifting delivery velocity by <b>20%</b> and hitting <b>90%</b> on-time releases.</li>
+        <li>Ran Stripe and FINIX payment gateway integrations — merchant onboarding, tokenized processing, refunds, and webhook-based reconciliation.</li>
+        <li>Directed pricing and GTM strategy across fundraising, FinTech, and healthcare lines, tripling organic visibility.</li>
+        <li>Owned a 2-year roadmap for Medinous HMS spanning multi-region regulatory expansion, including MRA e-Invoicing compliance integration.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">API Integrations</span><span class="tag">AI Roadmap</span><span class="tag">GTM</span><span class="tag">Payments</span>
+      </div>
+    </div>
+
+    <div class="job reveal">
+      <div class="job-top">
+        <div><span class="job-title">Chief Manager, Products</span> · <span class="job-co">ICICI Lombard General Insurance</span></div>
+        <div class="job-time">Jun 2021 — Sept 2022</div>
+      </div>
+      <ul>
+        <li>Owned end-to-end lifecycle for asset and liability insurance products across <b>775</b> partner branches.</li>
+        <li>Led API integration of HospiCash insurance into loan disbursement journeys at Jana Small Finance Bank, lifting product penetration by <b>40%</b> (RFS) and <b>30%</b> (AHL/MHL).</li>
+        <li>Set roadmap and GTM strategy for AutoNinja CRM's expansion into Africa and EMEA reinsurance markets.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">InsurTech</span><span class="tag">Product Lifecycle</span><span class="tag">CRM</span>
+      </div>
+    </div>
+
+    <div class="job reveal">
+      <div class="job-top">
+        <div><span class="job-title">Product Analyst</span> · <span class="job-co">Subex Ltd</span></div>
+        <div class="job-time">May 2016 — Jun 2018</div>
+      </div>
+      <ul>
+        <li>Delivered fraud-management and revenue-assurance analytics for <b>95+</b> telecom operators across APAC, Africa, EMEA, and Europe.</li>
+        <li>Designed anomaly-detection models that improved fraud detection accuracy by <b>30%</b>.</li>
+      </ul>
+      <div class="tag-row">
+        <span class="tag">Analytics</span><span class="tag">Anomaly Detection</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="case-studies">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">03 / deep dives</span>
+      <h2>Case studies</h2>
+    </div>
+
+    <details class="case reveal in-view" open>
+      <summary class="case-head">
+        <div class="case-head-left">
+          <span class="case-tag">0→1 Launch · FinTech / AI</span>
+          <span class="case-title">FundThrive — AI-powered fundraising platform</span>
+          <span class="case-sub">MentisSoft Solutions · 2023</span>
+        </div>
+        <span class="case-toggle"><span class="closed-txt">Expand ↓</span><span class="open-txt">Collapse ↑</span></span>
+      </summary>
+      <div class="case-body">
+        <div class="case-grid">
+          <div class="case-block">
+            <div class="ck-label">Problem</div>
+            <p>MentisSoft needed a net-new fundraising product to enter the FinTech/nonprofit space, with no existing platform, payment infrastructure, or validated user base to build from.</p>
+          </div>
+          <div class="case-block">
+            <div class="ck-label">Approach</div>
+            <p>Led an 8-person cross-functional team from concept through MVP — owning the roadmap, PRDs, and sprint execution, while personally driving Stripe and FINIX payment integrations covering onboarding, tokenized payments, refunds, and webhook reconciliation.</p>
+          </div>
+          <div class="case-block">
+            <div class="ck-label">My role</div>
+            <p>Product Manager — set product direction, ran user and competitive research with enterprise stakeholders, and owned GTM/pricing strategy across fundraising, FinTech, and healthcare segments.</p>
+          </div>
+        </div>
+        <div class="case-results">
+          <div class="case-result"><div class="rnum">6 mo</div><div class="rlbl">concept to MVP</div></div>
+          <div class="case-result"><div class="rnum">12–18%</div><div class="rlbl">lift in conversion</div></div>
+          <div class="case-result"><div class="rnum">10–15%</div><div class="rlbl">feature adoption gain</div></div>
+          <div class="case-result"><div class="rnum">3×</div><div class="rlbl">organic visibility from GTM/SEO</div></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="case reveal">
+      <summary class="case-head">
+        <div class="case-head-left">
+          <span class="case-tag">Multi-region scale · Healthcare</span>
+          <span class="case-title">Medinous HMS — regulatory expansion & e-invoicing</span>
+          <span class="case-sub">MentisSoft Solutions · 2023–2024</span>
+        </div>
+        <span class="case-toggle"><span class="closed-txt">Expand ↓</span><span class="open-txt">Collapse ↑</span></span>
+      </summary>
+      <div class="case-body">
+        <div class="case-grid">
+          <div class="case-block">
+            <div class="ck-label">Problem</div>
+            <p>Medinous HMS needed to expand into new regions, each with distinct billing regulations — including MRA e-Invoicing compliance — while keeping churn low on the existing analytics and donor-facing surfaces.</p>
+          </div>
+          <div class="case-block">
+            <div class="ck-label">Approach</div>
+            <p>Owned a 2-year roadmap mapping localization and regulatory requirements across 2 countries, and led the API-based integration enabling real-time invoice fiscalisation and automated billing workflows. Shipped an analytics dashboard and donor portal in 2 months to address churn.</p>
+          </div>
+          <div class="case-block">
+            <div class="ck-label">My role</div>
+            <p>Product Manager — owned roadmap, pricing, and GTM strategy for the HMS line, working directly with engineering and regulatory stakeholders.</p>
+          </div>
+        </div>
+        <div class="case-results">
+          <div class="case-result"><div class="rnum">~$1M</div><div class="rlbl">business impact</div></div>
+          <div class="case-result"><div class="rnum">2.5×</div><div class="rlbl">adoption growth in 6 mo</div></div>
+          <div class="case-result"><div class="rnum">$2M</div><div class="rlbl">revenue driven</div></div>
+          <div class="case-result"><div class="rnum">20%</div><div class="rlbl">churn reduction</div></div>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">04 / stack</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skill-grid reveal stagger">
+      <div class="skill-cat">
+        <div class="cat-name">Strategy</div>
+        <div class="chip-row">
+          <span class="chip">Product Strategy</span><span class="chip">Pricing</span>
+          <span class="chip">User Research</span><span class="chip">Competitive Analysis</span>
+          <span class="chip">GTM Strategy</span><span class="chip">KPI Evaluation</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="cat-name">Execution</div>
+        <div class="chip-row">
+          <span class="chip">Roadmapping</span><span class="chip">Agile & Scrum</span>
+          <span class="chip">Backlog Prioritization</span><span class="chip">Stakeholder Mgmt</span>
+          <span class="chip">A/B Testing</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="cat-name">Technical</div>
+        <div class="chip-row">
+          <span class="chip">REST APIs</span><span class="chip">Webhooks</span>
+          <span class="chip">JWT Auth</span><span class="chip">Azure / SaaS Architecture</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="cat-name">AI & Data</div>
+        <div class="chip-row">
+          <span class="chip">Power BI</span><span class="chip">AI Use-Case Discovery</span>
+          <span class="chip">Workflow Automation</span><span class="chip">SQL</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="cat-name">Tools</div>
+        <div class="chip-row">
+          <span class="chip">Jira</span><span class="chip">Azure DevOps</span>
+          <span class="chip">Confluence</span><span class="chip">Figma</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">05 / record</span>
+      <h2>Education & certifications</h2>
+    </div>
+    <div class="edu-grid reveal">
+      <div>
+        <div class="edu-item">
+          <div class="deg">MBA (General)</div>
+          <div class="sch">Indian Institute of Management Udaipur</div>
+          <div class="yr">2019 — 2021</div>
+        </div>
+        <div class="edu-item">
+          <div class="deg">BE, Computer Science</div>
+          <div class="sch">Nitte Meenakshi Institute of Technology</div>
+          <div class="yr">2012 — 2016</div>
+        </div>
+      </div>
+      <ul class="cert-list">
+        <li>Scrum Certified Product Owner (CSPO)</li>
+        <li>AI Product Manager — Airtribe</li>
+        <li>Atlassian Agile and Jira Scrum</li>
+        <li>Oracle Database SQL 11g</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <h3>Let's talk product.</h3>
+        <p>Open to Senior PM, Product Owner, and adjacent roles across SaaS, AI, and FinTech.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:kevin.23j@gmail.com">kevin.23j@gmail.com</a>
+        <a href="tel:+918050963649">+91 80509 63649</a>
+        <a href="https://www.linkedin.com/in/kevin-john-bosco/" target="_blank" rel="noopener">linkedin.com/in/kevin-john-bosco</a>
+      </div>
+    </div>
+    <div class="foot-note">Bengaluru, India</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Scroll-triggered reveal
+  var targets = document.querySelectorAll('.reveal:not(.in-view)');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function(t){ io.observe(t); });
+  } else {
+    targets.forEach(function(t){ t.classList.add('in-view'); });
+  }
+
+  // Active nav link tracking
+  var sections = document.querySelectorAll('section[id], header[id]');
+  var navLinks = document.querySelectorAll('.nav-links a');
+  if('IntersectionObserver' in window && sections.length){
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var id = e.target.getAttribute('id');
+          navLinks.forEach(function(l){
+            l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    sections.forEach(function(s){ navIo.observe(s); });
+  }
+
+  // Count-up metrics (numeric ones only; leaves things like "~$1M" / "2.5×" static but adds a quick pulse)
+  var metricEls = document.querySelectorAll('.metric .num');
+  var counted = new WeakSet();
+  function animateCount(el){
+    var raw = el.textContent.trim();
+    var match = raw.match(/^(\D*)(\d+(\.\d+)?)(.*)$/);
+    if(!match){ return; }
+    var prefix = match[1], target = parseFloat(match[2]), decimals = match[3] ? match[2].split('.')[1].length : 0, suffix = match[4];
+    var dur = 900, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var val = (target * eased).toFixed(decimals);
+      el.textContent = prefix + val + suffix;
+      if(p < 1){ requestAnimationFrame(step); } else { el.textContent = raw; }
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var metricIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting && !counted.has(e.target)){
+          counted.add(e.target);
+          animateCount(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    metricEls.forEach(function(el){ metricIo.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
